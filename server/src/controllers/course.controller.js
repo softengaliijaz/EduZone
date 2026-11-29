@@ -120,10 +120,16 @@ export const getCourseById = catchAsyncHandler(async (req, res) => {
 export const createCourse = catchAsyncHandler(async (req, res) => {
   const {
     title,
+    subtitle,
     description,
     category,
     duration,
     level,
+    price,
+    originalPrice,
+    currency,
+    language,
+    status,
   } = req.body;
 
   const courseCreatedBy = req.user?._id;
@@ -136,10 +142,16 @@ export const createCourse = catchAsyncHandler(async (req, res) => {
 
   const newCourse = new Course({
     title: title.trim(),
+    subtitle: subtitle?.trim() || "",
     description: description.trim(),
     category,
     duration,
     level,
+    price: Number(price) || 0,
+    originalPrice: Number(originalPrice) || 0,
+    currency: currency?.trim() || "USD",
+    language: language?.trim() || "English",
+    status: status || "published",
     courseCreatedBy,
     image: imageFile,
   });
@@ -190,11 +202,32 @@ export const updateCourseById = catchAsyncHandler(async (req, res) => {
   }
 
   const updateData = {};
-  for (const field of ["title", "description", "category", "duration", "level"]) {
+  for (const field of [
+    "title",
+    "subtitle",
+    "description",
+    "category",
+    "duration",
+    "level",
+    "currency",
+    "language",
+    "status",
+  ]) {
     if (req.body[field] !== undefined) {
       updateData[field] = typeof req.body[field] === "string"
         ? req.body[field].trim()
         : req.body[field];
+    }
+  }
+  for (const field of ["price", "originalPrice"]) {
+    if (req.body[field] !== undefined) {
+      const value = Number(req.body[field]);
+      if (!Number.isFinite(value) || value < 0) {
+        return res.status(400).json({
+          message: `${field} must be zero or greater.`,
+        });
+      }
+      updateData[field] = value;
     }
   }
   if (req.file?.filename) {

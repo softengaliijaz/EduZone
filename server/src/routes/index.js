@@ -51,6 +51,10 @@ import todoRouter from "./todo.routes.js";
 import notificationRouter from "./notifications.routes.js";
 import analyticsRouter from "./analytics.routes.js";
 import adminRouter from "./admin.routes.js";
+import marketplaceRouter from "./marketplace.routes.js";
+import networkRouter from "./network.routes.js";
+import messagingRouter from "./messaging.routes.js";
+import jobsRouter from "./jobs.routes.js";
 
 const registeredRouters = (app) => {
   // User
@@ -90,6 +94,10 @@ const registeredRouters = (app) => {
 
   // Analytics
   app.use("/api/analytics", analyticsRouter);
+  app.use("/api/marketplace", marketplaceRouter);
+  app.use("/api/network", networkRouter);
+  app.use("/api/messages", messagingRouter);
+  app.use("/api/jobs", jobsRouter);
 };
 
 export default registeredRouters;

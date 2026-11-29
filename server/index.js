@@ -9,6 +9,8 @@ dotenv.config({ path: path.join(__dirname, ".env") });
 dotenv.config();
 
 import express from "express";
+import { createServer } from "http";
+import { Server as SocketServer } from "socket.io";
 import mongoose from "mongoose";
 import cors from "cors";
 import cookieParser from "cookie-parser";
@@ -25,8 +27,12 @@ import {
   sanitizeBody,
   securityHeaders,
 } from "./src/middlewares/security_middleware.js";
+import { verifyAccessToken } from "./src/utils/token.js";
+import User from "./src/models/auth.model.js";
+import Conversation from "./src/models/conversation.model.js";
 
 const app = express();
+const httpServer = createServer(app);
 const PORT = env.port;
 
 ensureUploadsDirectory();
@@ -110,12 +116,59 @@ app.get("/health", (_req, res) => {
 /* ===================== ROUTES ===================== */
 registeredRouters(app);
 
+const socketIo = new SocketServer(httpServer, {
+  cors: {
+    origin: [clientUrl, "http://localhost:5173", "https://eduzone-web.vercel.app"],
+    credentials: true,
+  },
+});
+app.set("io", socketIo);
+
+socketIo.use(async (socket, next) => {
+  try {
+    const token = socket.handshake.auth?.token;
+    if (!token) return next(new Error("Authentication required."));
+    const decoded = verifyAccessToken(token);
+    const user = await User.findById(decoded.userId).select("name user_type");
+    if (!user) return next(new Error("Account not found."));
+    socket.user = user;
+    return next();
+  } catch {
+    return next(new Error("Invalid or expired session."));
+  }
+});
+
+socketIo.on("connection", async (socket) => {
+  const userId = socket.user._id.toString();
+  socket.join(`user:${userId}`);
+  const conversations = await Conversation.find({ participants: socket.user._id }).select("_id");
+  conversations.forEach((item) => socket.join(`conversation:${item._id}`));
+
+  socket.on("conversation:join", async (conversationId) => {
+    const allowed = await Conversation.exists({ _id: conversationId, participants: socket.user._id });
+    if (allowed) socket.join(`conversation:${conversationId}`);
+  });
+  socket.on("typing:start", (conversationId) => {
+    socket.to(`conversation:${conversationId}`).emit("typing:start", {
+      conversationId,
+      userId,
+      name: socket.user.name,
+    });
+  });
+  socket.on("typing:stop", (conversationId) => {
+    socket.to(`conversation:${conversationId}`).emit("typing:stop", {
+      conversationId,
+      userId,
+    });
+  });
+});
+
 /* ===================== ERROR HANDLER ===================== */
 app.use(globalErrorHandler);
 
 /* ===================== DB + SERVER ===================== */
 await connectToDatabase(env.dbUrl);
 
-app.listen(PORT, () => {
+httpServer.listen(PORT, () => {
   console.log(`Server listening on port ${PORT}.`);
 });

@@ -8,6 +8,13 @@ import {
   GraduationCap,
   Home,
   MessageCircle,
+  Newspaper,
+  UserRoundSearch,
+  CircleUserRound,
+  Heart,
+  BriefcaseBusiness,
+  MessagesSquare,
+  ReceiptText,
   Settings,
   Users,
 } from "lucide-react";
@@ -64,9 +71,28 @@ const roleNavigation = {
         ["/user/explore-courses", "Explore courses", Compass],
         ["/user/certificates", "Certificates", Award],
         ["/user/community", "Community", MessageCircle],
+        ["/user/wishlist", "Wishlist", Heart],
+        ["/user/orders", "Orders", ReceiptText],
       ],
     },
     { label: "Account", items: [["/user/settings", "Settings", Settings]] },
+  ],
+};
+
+const commonNetworkGroup = {
+  label: "Network",
+  items: [
+    ["/network/feed", "Feed", Newspaper],
+    ["/network/people", "People", UserRoundSearch],
+    ["/network/profile", "Professional profile", CircleUserRound],
+  ],
+};
+
+const commonCareerGroup = {
+  label: "Career",
+  items: [
+    ["/messages", "Messages", MessagesSquare],
+    ["/jobs", "Jobs", BriefcaseBusiness],
   ],
 };
 
@@ -92,7 +118,7 @@ const WorkspaceSidebar = ({ role, open = false, onNavigate }) => {
           Loading your navigation…
         </p>
       )}
-      {roleNavigation[role]?.map((group) => (
+      {[commonNetworkGroup, commonCareerGroup, ...(roleNavigation[role] || [])].map((group) => (
         <section className="workspace-sidebar__group" key={group.label}>
           <h2 className="workspace-sidebar__eyebrow">{group.label}</h2>
           <nav aria-label={group.label}>
@@ -125,6 +151,23 @@ const WorkspaceSidebar = ({ role, open = false, onNavigate }) => {
           </nav>
         </section>
       ))}
+      {["instructor", "admin"].includes(role) && (
+        <section className="workspace-sidebar__group">
+          <h2 className="workspace-sidebar__eyebrow">Hiring</h2>
+          <nav aria-label="Hiring">
+            <NavLink
+              className={({ isActive }) =>
+                isActive ? "workspace-sidebar__link is-active" : "workspace-sidebar__link"
+              }
+              to="/jobs/manage"
+              onClick={onNavigate}
+            >
+              <BriefcaseBusiness size={17} strokeWidth={1.8} aria-hidden="true" />
+              <span>Manage jobs</span>
+            </NavLink>
+          </nav>
+        </section>
+      )}
     </aside>
   </>;
 };

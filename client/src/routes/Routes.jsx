@@ -52,6 +52,15 @@ const InstructorProfileSettings = lazy(() => import("../components/settings/Inst
 const StudentProfileSettings = lazy(() => import("../components/settings/StudentProfileSettings"));
 const CertificateView = lazy(() => import("../components/common/Certificate"));
 const CommunityView = lazy(() => import("../components/common/Community"));
+const Cart = lazy(() => import("../pages/app/marketplace/Cart"));
+const Wishlist = lazy(() => import("../pages/app/marketplace/Wishlist"));
+const Orders = lazy(() => import("../pages/app/marketplace/Orders"));
+const NetworkFeed = lazy(() => import("../pages/network/Feed"));
+const NetworkPeople = lazy(() => import("../pages/network/People"));
+const NetworkProfile = lazy(() => import("../pages/network/Profile"));
+const Messages = lazy(() => import("../pages/messages/Messages"));
+const Jobs = lazy(() => import("../pages/jobs/Jobs"));
+const ManageJobs = lazy(() => import("../pages/jobs/ManageJobs"));
 
 const AppRoutes = () => {
   return (
@@ -69,7 +78,7 @@ const MainLayout = () => {
   const location = useLocation();
   const { isAuthenticated, user_type, isInitializing } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
-  const isWorkspace = ["/admin", "/instructor", "/user"].some((path) =>
+  const isWorkspace = ["/admin", "/instructor", "/user", "/network", "/messages", "/jobs"].some((path) =>
     location.pathname.startsWith(path),
   );
 
@@ -138,11 +147,26 @@ const MainLayout = () => {
           element={<CourseDetail />}
         />
         <Route path="/course-purchase-status" element={<CourseSuccess />} />
+          <Route path="/cart" element={<Cart />} />
 
         {/* Protected Routes */}
         <Route path="/contact" element={<ContactUs />} />
 
         <Route element={<ProtectedRouteWrapper />}>
+
+          <Route path="/network/feed" element={<NetworkFeed />} />
+          <Route path="/network/people" element={<NetworkPeople />} />
+          <Route path="/network/profile" element={<NetworkProfile />} />
+          <Route path="/network/profile/:userId" element={<NetworkProfile />} />
+          <Route path="/messages" element={<Messages />} />
+          <Route path="/messages/:conversationId" element={<Messages />} />
+          <Route path="/jobs" element={<Jobs />} />
+          <Route path="/jobs/applications" element={<Jobs />} />
+          <Route
+            element={<RoleProtectedRouteWrapper allowedRoles={["instructor", "admin"]} />}
+          >
+            <Route path="/jobs/manage" element={<ManageJobs />} />
+          </Route>
 
           {/* Admin Only */}
           <Route
@@ -263,6 +287,8 @@ const MainLayout = () => {
             <Route path="/user/settings" element={<StudentProfileSettings />} />
             <Route path="/user/certificates" element={<CertificateView />} />
             <Route path="/user/community" element={<CommunityView />} />
+              <Route path="/user/wishlist" element={<Wishlist />} />
+              <Route path="/user/orders" element={<Orders />} />
           </Route>
         </Route>
 

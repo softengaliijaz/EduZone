@@ -29,10 +29,16 @@ const UpdateCoursePage = () => {
 
   const [formData, setFormData] = useState({
     title: "",
+    subtitle: "",
     description: "",
     duration: "",
     level: "Beginner",
     category: "",
+    price: "0",
+    originalPrice: "0",
+    currency: "USD",
+    language: "English",
+    status: "published",
   });
 
   const [image, setImage] = useState(null);
@@ -83,10 +89,16 @@ const UpdateCoursePage = () => {
 
         setFormData({
           title: course.title || "",
+          subtitle: course.subtitle || "",
           description: course.description || "",
           duration: course.duration || "",
           level: course.level || "Beginner",
           category: course.category || "",
+          price: String(course.price ?? 0),
+          originalPrice: String(course.originalPrice ?? 0),
+          currency: course.currency || "USD",
+          language: course.language || "English",
+          status: course.status || "published",
         });
 
         const imageUrl = getUploadUrl(course.imageUrl || course.image);

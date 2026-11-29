@@ -7,6 +7,11 @@ import {
   enrollInCourse,
   fetchEnrolledCourses,
 } from "../../../features/course/enrollSlice";
+import {
+  addToCart,
+  addWishlist,
+  removeWishlist,
+} from "../../../features/marketplace/marketplaceSlice";
 import LikeFeature from "../../../components/app/post-interactions/LikeFeature";
 import CommentFeature from "../../../components/app/post-interactions/CommentFeature";
 import {
@@ -32,6 +37,7 @@ import {
   TrendingUp,
   Shield,
   Globe,
+  ShoppingCart,
 } from "lucide-react";
 import { toast } from "react-hot-toast";
 import Loader from "../../../components/common/Loader";
@@ -45,6 +51,7 @@ const CourseDetail = ({ workspace = false, managementView = false }) => {
 
   const { user } = useSelector((state) => state.auth);
   const { status } = useSelector((state) => state.enroll);
+  const { cart } = useSelector((state) => state.marketplace);
 
   const [course, setCourse] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -174,13 +181,37 @@ const CourseDetail = ({ workspace = false, managementView = false }) => {
     }
   };
 
-  const handleBookmark = () => {
-    setIsBookmarked(!isBookmarked);
-    toast.success(
-      !isBookmarked
-        ? "Course added to bookmarks!"
-        : "Course removed from bookmarks",
-    );
+  const handleBookmark = async () => {
+    if (!user) {
+      toast.error("Sign in with a student account to save courses.");
+      navigate("/login");
+      return;
+    }
+    if (user.user_type !== "student") {
+      toast.error("Wishlists are available to student accounts.");
+      return;
+    }
+
+    const action = isBookmarked ? removeWishlist(id) : addWishlist(id);
+    const result = await dispatch(action);
+    if (result.meta.requestStatus === "fulfilled") {
+      setIsBookmarked(!isBookmarked);
+      toast.success(
+        !isBookmarked
+          ? "Course saved to your wishlist."
+          : "Course removed from your wishlist.",
+      );
+    } else {
+      toast.error(result.payload?.message || "Could not update your wishlist.");
+    }
+  };
+
+  const handleAddToCart = (openCart = false) => {
+    dispatch(addToCart(course));
+    if (!cart.some((item) => item._id === course._id)) {
+      toast.success("Course added to your cart.");
+    }
+    if (openCart) navigate("/cart");
   };
 
   const handleShare = async () => {
@@ -239,6 +270,9 @@ const CourseDetail = ({ workspace = false, managementView = false }) => {
       </div>
     );
   }
+
+  const inCart = cart.some((item) => item._id === course._id);
+  const isPaidCourse = Number(course.price) > 0;
 
   return (
     <>
@@ -484,13 +518,23 @@ const CourseDetail = ({ workspace = false, managementView = false }) => {
                       Join {stats.students.toLocaleString()}+ successful
                       students
                     </p>
+                    <p className="mt-4 text-3xl font-bold text-gray-950">
+                      {isPaidCourse
+                        ? new Intl.NumberFormat("en-US", {
+                            style: "currency",
+                            currency: course.currency || "USD",
+                          }).format(course.price)
+                        : "Free"}
+                    </p>
                   </div>
 
                   <button
-                    onClick={handleEnroll}
-                    disabled={enrolled || status === "loading"}
+                    onClick={
+                      isPaidCourse ? () => handleAddToCart(false) : handleEnroll
+                    }
+                    disabled={enrolled || inCart || status === "loading"}
                     className={`w-full py-4 rounded-xl font-semibold text-lg transition-all ${
-                      enrolled
+                      enrolled || inCart
                         ? "bg-gradient-to-r from-green-50 to-emerald-50 text-green-700 border border-green-200 cursor-not-allowed"
                         : "bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]"
                     }`}
@@ -500,6 +544,11 @@ const CourseDetail = ({ workspace = false, managementView = false }) => {
                         <CheckCircle className="w-5 h-5" />
                         Enrolled ✓
                       </span>
+                    ) : inCart ? (
+                      <span className="flex items-center justify-center gap-2">
+                        <ShoppingCart className="w-5 h-5" />
+                        In cart
+                      </span>
                     ) : status === "loading" ? (
                       <span className="flex items-center justify-center gap-2">
                         <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -507,11 +556,24 @@ const CourseDetail = ({ workspace = false, managementView = false }) => {
                       </span>
                     ) : (
                       <span className="flex items-center justify-center gap-2">
-                        <BookOpen className="w-5 h-5" />
-                        Enroll Now
+                        {isPaidCourse ? (
+                          <ShoppingCart className="w-5 h-5" />
+                        ) : (
+                          <BookOpen className="w-5 h-5" />
+                        )}
+                        {isPaidCourse ? "Add to cart" : "Enroll Now"}
                       </span>
                     )}
                   </button>
+
+                  {isPaidCourse && !enrolled && (
+                    <button
+                      onClick={() => handleAddToCart(true)}
+                      className="mt-3 w-full border border-gray-900 py-3 font-semibold text-gray-900 hover:bg-gray-50"
+                    >
+                      Buy now
+                    </button>
+                  )}
 
                   {enrolled && (
                     <button

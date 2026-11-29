@@ -8,6 +8,10 @@ import commentReducer from "../features/post-interactions/commentSlice";
 import likeReducer from "../features/post-interactions/likesSlice";
 import userReducer from "../features/auth/userApiSlice";
 import analyticsReducer from "../features/analytics/analyticsSlice";
+import marketplaceReducer from "../features/marketplace/marketplaceSlice";
+import networkReducer from "../features/network/networkSlice";
+import messagingReducer from "../features/messaging/messagingSlice";
+import jobsReducer from "../features/jobs/jobsSlice";
 
 const store = configureStore({
   reducer: {
@@ -20,6 +24,10 @@ const store = configureStore({
     likes: likeReducer,
     user: userReducer,
     analytics: analyticsReducer,
+    marketplace: marketplaceReducer,
+    network: networkReducer,
+    messaging: messagingReducer,
+    jobs: jobsReducer,
   },
 });
 

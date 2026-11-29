@@ -7,6 +7,8 @@ import {
   LogOut,
   Menu,
   Settings,
+  Heart,
+  ShoppingCart,
   X,
 } from "lucide-react";
 import { logoutUser } from "../../features/auth/authSlice";
@@ -30,6 +32,7 @@ const HeaderNav = ({ workspace = false, onMenuToggle, menuOpen = false }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useSelector((state) => state.auth);
+  const cart = useSelector((state) => state.marketplace?.cart || []);
   const confirm = useConfirmDialog();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [publicMenuOpen, setPublicMenuOpen] = useState(false);
@@ -128,15 +131,20 @@ const HeaderNav = ({ workspace = false, onMenuToggle, menuOpen = false }) => {
       {!workspace && !authPage && (
         <nav className="topbar__links" aria-label="Main navigation">
           {user && (
-            <Link
-              className="topbar__link topbar__link--workspace"
-              to={workspaceHome}
-              aria-current={
-                location.pathname === workspaceHome ? "page" : undefined
-              }
-            >
-              {workspaceLabel}
-            </Link>
+            <>
+              <Link
+                className="topbar__link topbar__link--workspace"
+                to={workspaceHome}
+                aria-current={
+                  location.pathname === workspaceHome ? "page" : undefined
+                }
+              >
+                {workspaceLabel}
+              </Link>
+              <Link className="topbar__link" to="/network/feed">
+                Network
+              </Link>
+            </>
           )}
           {publicLinks.map(([to, label]) => (
             <Link
@@ -162,6 +170,31 @@ const HeaderNav = ({ workspace = false, onMenuToggle, menuOpen = false }) => {
           >
             {publicMenuOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
+        )}
+        {!workspace && !authPage && user?.user_type === "student" && (
+          <Link
+            className="icon-button"
+            to="/user/wishlist"
+            aria-label="Open wishlist"
+            title="Wishlist"
+          >
+            <Heart size={19} />
+          </Link>
+        )}
+        {!workspace && !authPage && (
+          <Link
+            className="icon-button relative"
+            to="/cart"
+            aria-label={`Open cart with ${cart.length} course${cart.length === 1 ? "" : "s"}`}
+            title="Shopping cart"
+          >
+            <ShoppingCart size={19} />
+            {cart.length > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-700 px-1 text-[10px] font-bold text-white">
+                {cart.length > 9 ? "9+" : cart.length}
+              </span>
+            )}
+          </Link>
         )}
         {user ? (
           <div className="user-menu">
@@ -237,13 +270,22 @@ const HeaderNav = ({ workspace = false, onMenuToggle, menuOpen = false }) => {
       {publicMenuOpen && !workspace && !authPage && (
         <nav className="public-mobile-menu" aria-label="Main navigation">
           {user && (
-            <Link
-              to={workspaceHome}
-              className="workspace-sidebar__link"
-              onClick={() => setPublicMenuOpen(false)}
-            >
-              {workspaceLabel}
-            </Link>
+            <>
+              <Link
+                to={workspaceHome}
+                className="workspace-sidebar__link"
+                onClick={() => setPublicMenuOpen(false)}
+              >
+                {workspaceLabel}
+              </Link>
+              <Link
+                to="/network/feed"
+                className="workspace-sidebar__link"
+                onClick={() => setPublicMenuOpen(false)}
+              >
+                Network
+              </Link>
+            </>
           )}
           {publicLinks.map(([to, label]) => (
             <Link

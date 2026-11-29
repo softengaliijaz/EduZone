@@ -24,10 +24,16 @@ const CreateCoursePage = () => {
   const { user } = useSelector((state) => state.auth);
 
   const [title, setTitle] = useState("");
+  const [subtitle, setSubtitle] = useState("");
   const [description, setDescription] = useState("");
   const [duration, setDuration] = useState("");
   const [level, setLevel] = useState("Beginner");
   const [category, setCategory] = useState("");
+  const [price, setPrice] = useState("0");
+  const [originalPrice, setOriginalPrice] = useState("0");
+  const [currency, setCurrency] = useState("USD");
+  const [language, setLanguage] = useState("English");
+  const [courseStatus, setCourseStatus] = useState("published");
   const [image, setImage] = useState(null);
   const [preview, setPreview] = useState(null);
 
@@ -96,10 +102,16 @@ const CreateCoursePage = () => {
 
     const formData = new FormData();
     formData.append("title", title.trim());
+    formData.append("subtitle", subtitle.trim());
     formData.append("description", description.trim());
     formData.append("duration", duration.trim());
     formData.append("level", level);
     formData.append("category", category.trim());
+    formData.append("price", price || "0");
+    formData.append("originalPrice", originalPrice || "0");
+    formData.append("currency", currency);
+    formData.append("language", language.trim() || "English");
+    formData.append("status", courseStatus);
     if (image) formData.append("image", image);
 
     try {
@@ -155,6 +167,20 @@ const CreateCoursePage = () => {
             <p className="text-xs text-gray-500 mt-2">
               Make it descriptive and engaging
             </p>
+          </div>
+
+          <div>
+            <label className="mb-3 block text-sm font-semibold text-gray-900">
+              Course subtitle
+            </label>
+            <input
+              type="text"
+              value={subtitle}
+              onChange={(event) => setSubtitle(event.target.value)}
+              maxLength={180}
+              placeholder="A short promise that explains who this course is for"
+              className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
           </div>
 
           {/* Category & Duration */}
@@ -246,6 +272,57 @@ const CreateCoursePage = () => {
                   </div>
                 </button>
               ))}
+            </div>
+          </div>
+
+          <div className="border-t border-gray-200 pt-8">
+            <h2 className="text-lg font-bold text-gray-900">Marketplace details</h2>
+            <div className="mt-4 grid gap-5 md:grid-cols-2">
+              <label className="text-sm font-semibold text-gray-900">
+                Current price
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={price}
+                  onChange={(event) => setPrice(event.target.value)}
+                  className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 font-normal"
+                />
+              </label>
+              <label className="text-sm font-semibold text-gray-900">
+                Original price
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={originalPrice}
+                  onChange={(event) => setOriginalPrice(event.target.value)}
+                  className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 font-normal"
+                />
+              </label>
+              <label className="text-sm font-semibold text-gray-900">
+                Currency
+                <select value={currency} onChange={(event) => setCurrency(event.target.value)} className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 font-normal">
+                  <option value="USD">USD</option>
+                  <option value="PKR">PKR</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                </select>
+              </label>
+              <label className="text-sm font-semibold text-gray-900">
+                Teaching language
+                <input value={language} onChange={(event) => setLanguage(event.target.value)} className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 font-normal" />
+              </label>
+            </div>
+            <div className="mt-5">
+              <p className="mb-2 text-sm font-semibold text-gray-900">Publication status</p>
+              <div className="inline-flex border border-gray-300 p-1">
+                {["draft", "published"].map((value) => (
+                  <button key={value} type="button" onClick={() => setCourseStatus(value)} className={`px-4 py-2 text-sm font-semibold capitalize ${courseStatus === value ? "bg-gray-950 text-white" : "text-gray-700"}`}>
+                    {value}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
