@@ -14,6 +14,7 @@ import {
   MessagesSquare,
   ReceiptText,
   Settings,
+  ShieldCheck,
   Users,
 } from "lucide-react";
 
@@ -92,6 +93,11 @@ const commonCareerGroup = {
   ],
 };
 
+const commonSecurityGroup = {
+  label: "Account",
+  items: [["/security", "Security", ShieldCheck]],
+};
+
 const WorkspaceSidebar = ({ role, open = false, onNavigate }) => {
   const { pathname } = useLocation();
   return <>
@@ -114,7 +120,7 @@ const WorkspaceSidebar = ({ role, open = false, onNavigate }) => {
           Loading your navigation…
         </p>
       )}
-      {[commonNetworkGroup, commonCareerGroup, ...(roleNavigation[role] || [])].map((group) => (
+      {[commonNetworkGroup, commonCareerGroup, commonSecurityGroup, ...(roleNavigation[role] || [])].map((group) => (
         <section className="workspace-sidebar__group" key={group.label}>
           <h2 className="workspace-sidebar__eyebrow">{group.label}</h2>
           <nav aria-label={group.label}>

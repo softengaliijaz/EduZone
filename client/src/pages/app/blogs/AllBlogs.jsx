@@ -85,7 +85,9 @@ const ReadAllBlogs = () => {
       ? existing.filter((id) => id !== blog._id)
       : [...existing, blog._id];
     localStorage.setItem(key, JSON.stringify(next));
-    toast.success(alreadySaved ? "Removed from saved articles." : "Article saved.");
+    toast.success(
+      alreadySaved ? "Removed from saved articles." : "Article saved.",
+    );
   };
 
   const handleShare = (e, blog) => {

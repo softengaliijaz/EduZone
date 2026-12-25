@@ -31,7 +31,6 @@ export const register = createAsyncThunk(
       const response = await axiosInstance.post("/api/auth/register", userData);
       const { user, accessToken } = normalizeAuthPayload(response.data);
 
-      if (accessToken) localStorage.setItem("token", accessToken);
       if (user) localStorage.setItem("user", JSON.stringify(user));
 
       return { user, accessToken };
@@ -50,7 +49,6 @@ export const login = createAsyncThunk(
       const response = await axiosInstance.post("/api/auth/login", credentials);
       const { user, accessToken } = normalizeAuthPayload(response.data);
 
-      if (accessToken) localStorage.setItem("token", accessToken);
       if (user) localStorage.setItem("user", JSON.stringify(user));
 
       return { user, accessToken };
@@ -90,7 +88,6 @@ export const logoutUser = createAsyncThunk("auth/logoutUser", async () => {
     serverLogoutSucceeded = false;
     console.error("Server logout failed:", error);
   }
-  localStorage.removeItem("token");
   localStorage.removeItem("user");
   return { serverLogoutSucceeded };
 });
@@ -98,14 +95,13 @@ export const logoutUser = createAsyncThunk("auth/logoutUser", async () => {
 const authSlice = createSlice({
   name: "auth",
   initialState: {
-    user: localStorage.getItem("token") ? readStoredUser() : null,
+    user: readStoredUser(),
     loading: false,
     error: null,
-    isInitializing: Boolean(localStorage.getItem("token")),
+    isInitializing: true,
   },
   reducers: {
     logout: (state) => {
-      localStorage.removeItem("token");
       localStorage.removeItem("user");
       state.user = null;
       state.error = null;
@@ -157,7 +153,6 @@ const authSlice = createSlice({
         state.loading = false;
         state.user = null;
         state.isInitializing = false;
-        localStorage.removeItem("token");
         localStorage.removeItem("user");
       })
       .addCase(logoutUser.fulfilled, (state) => {

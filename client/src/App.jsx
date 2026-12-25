@@ -10,8 +10,7 @@ function App() {
   const authCheckStarted = useRef(false);
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (token && !authCheckStarted.current) {
+    if (!authCheckStarted.current) {
       authCheckStarted.current = true;
       dispatch(fetchCurrentUser());
     }

@@ -10,7 +10,7 @@ test("registration accepts valid input and normalizes email for validation", () 
     validateRegisterBody({
       name: "  Ada Lovelace ",
       email: " ADA@example.com ",
-      password: "secure-pass-1",
+      password: "secure passphrase 123",
     }),
     [],
   );

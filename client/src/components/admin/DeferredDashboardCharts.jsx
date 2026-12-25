@@ -22,7 +22,7 @@ const DeferredDashboardCharts = ({ userTrend, enrollmentTrend }) => {
     if (!container) return undefined;
 
     if (!("IntersectionObserver" in window)) {
-      setShouldLoad(true);
+      queueMicrotask(() => setShouldLoad(true));
       return undefined;
     }
 

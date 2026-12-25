@@ -14,6 +14,8 @@ import { Server as SocketServer } from "socket.io";
 import mongoose from "mongoose";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import helmet from "helmet";
+import rateLimit from "express-rate-limit";
 import connectToDatabase from "./src/config/server.js";
 import registeredRouters from "./src/routes/index.js";
 import { globalErrorHandler } from "./src/middlewares/global_error_handler.js";
@@ -30,6 +32,8 @@ import {
 import { verifyAccessToken } from "./src/utils/token.js";
 import User from "./src/models/auth.model.js";
 import Conversation from "./src/models/conversation.model.js";
+import { findActiveSessionById } from "./src/services/session.service.js";
+import { csrfProtection } from "./src/middlewares/csrf_middleware.js";
 
 const app = express();
 const httpServer = createServer(app);
@@ -62,7 +66,7 @@ app.use(
       callback(new Error(`CORS blocked: ${origin}`));
     },
     credentials: true,
-    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
@@ -70,11 +74,18 @@ app.use(
 /* ===================== MIDDLEWARE ===================== */
 app.set("trust proxy", 1);
 app.use(securityHeaders);
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+    contentSecurityPolicy: false,
+  }),
+);
 app.use(createRateLimiter({ windowMs: 15 * 60 * 1000, max: 300 }));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: "1mb" }));
+app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 app.use(cookieParser());
 app.use(sanitizeBody);
+app.use(csrfProtection);
 
 /* ===================== STATIC ===================== */
 app.use(
@@ -118,7 +129,11 @@ registeredRouters(app);
 
 const socketIo = new SocketServer(httpServer, {
   cors: {
-    origin: [clientUrl, "http://localhost:5173", "https://eduzone-web.vercel.app"],
+    origin: [
+      clientUrl,
+      "http://localhost:5173",
+      "https://eduzone-web.vercel.app",
+    ],
     credentials: true,
   },
 });
@@ -126,11 +141,29 @@ app.set("io", socketIo);
 
 socketIo.use(async (socket, next) => {
   try {
-    const token = socket.handshake.auth?.token;
+    const cookieHeader = socket.handshake.headers?.cookie || "";
+    const cookieToken = cookieHeader
+      .split("; ")
+      .find((item) => item.startsWith("access_token="))
+      ?.split("=")[1];
+    const token =
+      socket.handshake.auth?.token ||
+      (cookieToken ? decodeURIComponent(cookieToken) : null);
     if (!token) return next(new Error("Authentication required."));
     const decoded = verifyAccessToken(token);
-    const user = await User.findById(decoded.userId).select("name user_type");
+    const user = await User.findById(decoded.userId).select(
+      "name user_type account_status session_version",
+    );
     if (!user) return next(new Error("Account not found."));
+    if (["suspended", "disabled"].includes(user.account_status)) {
+      return next(new Error("Account access is restricted."));
+    }
+    if (decoded.sid) {
+      const session = await findActiveSessionById(decoded.sid);
+      if (!session || session.user_id.toString() !== user._id.toString()) {
+        return next(new Error("Session is revoked."));
+      }
+    }
     socket.user = user;
     return next();
   } catch {
@@ -141,11 +174,16 @@ socketIo.use(async (socket, next) => {
 socketIo.on("connection", async (socket) => {
   const userId = socket.user._id.toString();
   socket.join(`user:${userId}`);
-  const conversations = await Conversation.find({ participants: socket.user._id }).select("_id");
+  const conversations = await Conversation.find({
+    participants: socket.user._id,
+  }).select("_id");
   conversations.forEach((item) => socket.join(`conversation:${item._id}`));
 
   socket.on("conversation:join", async (conversationId) => {
-    const allowed = await Conversation.exists({ _id: conversationId, participants: socket.user._id });
+    const allowed = await Conversation.exists({
+      _id: conversationId,
+      participants: socket.user._id,
+    });
     if (allowed) socket.join(`conversation:${conversationId}`);
   });
   socket.on("typing:start", (conversationId) => {

@@ -6,6 +6,10 @@ import {
   getUserProfile,
   assignUserRole,
   refreshAccessToken,
+  getAuthSessions,
+  revokeAuthSession,
+  logoutAllSessions,
+  logoutOtherSessions,
 } from "../controllers/auth.controller.js";
 import {
   checkAuth,
@@ -17,6 +21,8 @@ import {
   validateRegisterBody,
 } from "../validators/auth.validators.js";
 import { createRateLimiter } from "../middlewares/security_middleware.js";
+import { forgotPassword, resetPassword, changePassword } from "../controllers/password.controller.js";
+import { sendVerification, resendVerification, verifyEmail } from "../controllers/verification.controller.js";
 
 const router = express.Router();
 
@@ -26,7 +32,17 @@ router.post("/register", authLimiter, validateRequest(validateRegisterBody), reg
 router.post("/login", authLimiter, validateRequest(validateLoginBody), loginUser);
 router.post("/refresh", refreshAccessToken);
 
-router.post("/logout", checkAuth, logoutUser);
+router.post("/logout", logoutUser);
+router.get("/sessions", checkAuth, getAuthSessions);
+router.delete("/sessions/:sessionId", checkAuth, revokeAuthSession);
+router.post("/logout-all", checkAuth, logoutAllSessions);
+router.post("/logout-others", checkAuth, logoutOtherSessions);
+router.post("/forgot-password", forgotPassword);
+router.post("/reset-password", resetPassword);
+router.post("/change-password", checkAuth, changePassword);
+router.post("/send-verification", sendVerification);
+router.post("/resend-verification", resendVerification);
+router.post("/verify-email", verifyEmail);
 
 router.get("/profile", checkAuth, getUserProfile);
 

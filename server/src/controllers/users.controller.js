@@ -1,5 +1,6 @@
 import User from "../models/auth.model.js";
-import bcrypt from "bcryptjs";
+import { hashPassword, validatePasswordPolicy } from "../services/password.service.js";
+import { revokeAllUserSessions } from "../services/session.service.js";
 import mongoose from "mongoose";
 import { catchAsyncHandler } from "../middlewares/error_middleware.js";
 
@@ -60,16 +61,24 @@ export const createUser = catchAsyncHandler(async (req, res) => {
         .json({ message: "Name, email, and password are required." });
     }
 
-    const existingUser = await User.findOne({ email });
+    const normalizedEmail = String(email).trim().toLowerCase();
+    const existingUser = await User.findOne({ email: normalizedEmail });
     if (existingUser) {
       return res.status(409).json({ message: "Email is already registered." });
     }
 
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const passwordError = validatePasswordPolicy(password);
+    if (passwordError) {
+      return res.status(400).json({ message: passwordError });
+    }
+    if (user_type && !["student", "instructor", "admin"].includes(user_type)) {
+      return res.status(400).json({ message: "Invalid user role." });
+    }
+    const hashedPassword = await hashPassword(password);
 
     const newUser = new User({
       name,
-      email,
+      email: normalizedEmail,
       password: hashedPassword,
       user_type: user_type || "student",
       profile_picture_url,
@@ -134,7 +143,18 @@ export const handleDeleteUserById = catchAsyncHandler(async (req, res) => {
       return res.status(400).json({ message: "Invalid ObjectId format" });
     }
 
-    const deletedUser = await User.findByIdAndDelete(id);
+    await revokeAllUserSessions(id, "account_deleted");
+    const deletedUser = await User.findByIdAndUpdate(
+      id,
+      {
+        $set: {
+          account_status: "disabled",
+          refresh_token_hash: null,
+        },
+        $inc: { session_version: 1 },
+      },
+      { new: true },
+    ).select("-password");
     if (!deletedUser) {
       return res.status(404).json({ message: `No user found with _id: ${id}` });
     }

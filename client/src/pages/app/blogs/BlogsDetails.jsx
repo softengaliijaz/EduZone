@@ -15,9 +15,6 @@ import {
   Bookmark,
   ChevronLeft,
   ChevronRight,
-  Twitter,
-  Linkedin,
-  Facebook,
   Copy,
   Check,
   Heart,
@@ -503,21 +500,21 @@ const BlogsDetails = () => {
                             onClick={() => handleShare("twitter")}
                             className="flex items-center gap-2 px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
                           >
-                            <Twitter className="w-4 h-4 text-blue-400" />
+                            <Share2 className="w-4 h-4 text-blue-400" />
                             Twitter
                           </button>
                           <button
                             onClick={() => handleShare("linkedin")}
                             className="flex items-center gap-2 px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
                           >
-                            <Linkedin className="w-4 h-4 text-blue-700" />
+                            <Share2 className="w-4 h-4 text-blue-700" />
                             LinkedIn
                           </button>
                           <button
                             onClick={() => handleShare("facebook")}
                             className="flex items-center gap-2 px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
                           >
-                            <Facebook className="w-4 h-4 text-blue-600" />
+                            <Share2 className="w-4 h-4 text-blue-600" />
                             Facebook
                           </button>
                           <button

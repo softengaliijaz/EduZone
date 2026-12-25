@@ -173,8 +173,8 @@ const LoginPage = () => {
                 />
                 <span>Remember my email</span>
               </label>
-              <Link className="auth-inline-link" to="/contact">
-                Need help signing in?
+              <Link className="auth-inline-link" to="/forgot-password">
+                Forgot password?
               </Link>
             </div>
 

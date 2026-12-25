@@ -15,8 +15,11 @@ export const validateRegisterBody = (body) => {
     errors.push("A valid email is required.");
   }
 
-  if (password.length < 8) {
-    errors.push("Password must be at least 8 characters.");
+  if (password.length < 15) {
+    errors.push("Password must be at least 15 characters.");
+  }
+  if (password.length > 128) {
+    errors.push("Password must not exceed 128 characters.");
   }
 
   return errors;
