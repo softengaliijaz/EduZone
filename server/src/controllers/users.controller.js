@@ -102,9 +102,7 @@ export const handleGetUserById = catchAsyncHandler(async (req, res) => {
     }
 
     const isSelf = requester?._id?.toString() === id;
-    const isPrivileged = ["admin", "instructor"].includes(
-      requester?.user_type,
-    );
+    const isPrivileged = ["admin", "instructor"].includes(requester?.user_type);
 
     if (!isSelf && !isPrivileged) {
       return res.status(403).json({ message: "Forbidden access." });

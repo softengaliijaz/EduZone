@@ -45,7 +45,9 @@ export const updateTodo = catchAsyncHandler(async (req, res) => {
     return res.status(404).json({ message: "Todo not found" });
   }
   if (todo.user.toString() !== req.user._id.toString()) {
-    return res.status(403).json({ message: "You cannot update another user's todo." });
+    return res
+      .status(403)
+      .json({ message: "You cannot update another user's todo." });
   }
 
   if (req.body.text !== undefined) {
@@ -87,7 +89,9 @@ export const deleteTodo = catchAsyncHandler(async (req, res) => {
     return res.status(404).json({ message: "Todo not found" });
   }
   if (todo.user.toString() !== req.user._id.toString()) {
-    return res.status(403).json({ message: "You cannot delete another user's todo." });
+    return res
+      .status(403)
+      .json({ message: "You cannot delete another user's todo." });
   }
   const deleted = await Todo.findByIdAndDelete(id);
 
