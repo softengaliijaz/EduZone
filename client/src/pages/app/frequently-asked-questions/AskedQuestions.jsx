@@ -242,10 +242,10 @@ const AskedQuestions = () => {
               </div>
               <div className="bg-linear-to-br from-green-50 to-emerald-50 rounded-2xl p-6 text-center">
                 <div className="text-3xl font-bold text-green-600 mb-2">
-                  98%
+                  Live
                 </div>
                 <div className="text-gray-700 font-medium">
-                  Satisfaction Rate
+                  Database-backed support
                 </div>
               </div>
             </div>

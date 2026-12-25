@@ -68,16 +68,16 @@ const HomeBanner = () => {
               {/* Stats Bar */}
               <div className="flex flex-wrap gap-6 py-6 border-y border-white/10">
                 <div className="text-center lg:text-left">
-                  <div className="text-3xl font-bold text-yellow-400">21K+</div>
-                  <div className="text-sm text-gray-400">Active Learners</div>
+                  <div className="text-xl font-bold text-yellow-400">3 Roles</div>
+                  <div className="text-sm text-gray-400">Student / Instructor / Admin</div>
                 </div>
                 <div className="text-center lg:text-left">
-                  <div className="text-3xl font-bold text-yellow-400">150+</div>
-                  <div className="text-sm text-gray-400">Courses</div>
+                  <div className="text-xl font-bold text-yellow-400">Live</div>
+                  <div className="text-sm text-gray-400">Course Catalog</div>
                 </div>
                 <div className="text-center lg:text-left">
-                  <div className="text-3xl font-bold text-yellow-400">98%</div>
-                  <div className="text-sm text-gray-400">Success Rate</div>
+                  <div className="text-xl font-bold text-yellow-400">Tracked</div>
+                  <div className="text-sm text-gray-400">Learning Progress</div>
                 </div>
               </div>
 

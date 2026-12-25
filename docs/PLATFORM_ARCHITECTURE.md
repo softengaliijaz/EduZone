@@ -74,21 +74,21 @@ notification center, search system, trust model, and analytics platform.
 
 ## Backend Domains
 
-| Domain | Primary collections | API namespace |
-| --- | --- | --- |
-| Identity | users, sessions, verifications | `/api/auth`, `/api/users` |
-| Profiles | professionalprofiles, recommendations, endorsements | `/api/network/profile` |
-| Network graph | connections, follows, blocks | `/api/network/connections` |
-| Social content | socialposts, socialreactions, socialcomments, bookmarks | `/api/network/posts` |
-| Messaging | conversations, messages, messageReceipts | `/api/messages` |
-| Companies | companies, companyAdmins, companyFollowers | `/api/companies` |
-| Jobs | jobs, applications, savedJobs, jobAlerts | `/api/jobs` |
-| Learning | courses, sections, lessons, quizzes, assignments | `/api/courses` |
-| Commerce | carts, wishlists, orders, payments, refunds, coupons | `/api/marketplace` |
-| Community | groups, memberships, events, attendees | `/api/community` |
-| Notifications | notifications, preferences, deliveries | `/api/notifications` |
-| Search | search documents and suggestion indexes | `/api/search` |
-| Trust and admin | reports, moderationCases, auditLogs | `/api/admin` |
+| Domain          | Primary collections                                     | API namespace              |
+| --------------- | ------------------------------------------------------- | -------------------------- |
+| Identity        | users, sessions, verifications                          | `/api/auth`, `/api/users`  |
+| Profiles        | professionalprofiles, recommendations, endorsements     | `/api/network/profile`     |
+| Network graph   | connections, follows, blocks                            | `/api/network/connections` |
+| Social content  | socialposts, socialreactions, socialcomments, bookmarks | `/api/network/posts`       |
+| Messaging       | conversations, messages, messageReceipts                | `/api/messages`            |
+| Companies       | companies, companyAdmins, companyFollowers              | `/api/companies`           |
+| Jobs            | jobs, applications, savedJobs, jobAlerts                | `/api/jobs`                |
+| Learning        | courses, sections, lessons, quizzes, assignments        | `/api/courses`             |
+| Commerce        | carts, wishlists, orders, payments, refunds, coupons    | `/api/marketplace`         |
+| Community       | groups, memberships, events, attendees                  | `/api/community`           |
+| Notifications   | notifications, preferences, deliveries                  | `/api/notifications`       |
+| Search          | search documents and suggestion indexes                 | `/api/search`              |
+| Trust and admin | reports, moderationCases, auditLogs                     | `/api/admin`               |
 
 Controllers own HTTP concerns, services own business transactions, models own
 persistence constraints, and background workers own email, media processing,
@@ -162,4 +162,3 @@ client/src/
    refunds, payouts, subscriptions, and organization learning.
 5. Community and scale: groups, events, newsletters, moderation, recommendations,
    search indexing, background workers, and analytics pipelines.
-

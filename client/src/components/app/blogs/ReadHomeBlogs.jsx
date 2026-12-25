@@ -299,12 +299,12 @@ const ReadHomeBlogs = () => {
             <p className="text-gray-700 font-medium">Published Articles</p>
           </div>
           <div className="text-center">
-            <div className="text-4xl font-bold text-purple-600 mb-2">10K+</div>
-            <p className="text-gray-700 font-medium">Monthly Readers</p>
+            <div className="text-2xl font-bold text-purple-600 mb-2">Search</div>
+            <p className="text-gray-700 font-medium">Article Discovery</p>
           </div>
           <div className="text-center">
-            <div className="text-4xl font-bold text-green-600 mb-2">98%</div>
-            <p className="text-gray-700 font-medium">Engagement Rate</p>
+            <div className="text-2xl font-bold text-green-600 mb-2">Database</div>
+            <p className="text-gray-700 font-medium">Published Articles</p>
           </div>
         </div>
       </div>

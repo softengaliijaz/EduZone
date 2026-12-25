@@ -1,34 +1,15 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   Quote,
   Star,
-  ChevronLeft,
-  ChevronRight,
   TrendingUp,
   Sparkles,
 } from "lucide-react";
 import {
   coursesFeedBackStatsData,
-  coursesFeedBackTestimonialsData,
 } from "../../../utils/AppUtils";
 
 const CoursesFeedBack = () => {
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
-
-  const handlePrev = () => {
-    setActiveTestimonial((prev) =>
-      prev === 0 ? coursesFeedBackTestimonialsData.length - 1 : prev - 1,
-    );
-  };
-
-  const handleNext = () => {
-    setActiveTestimonial((prev) =>
-      prev === coursesFeedBackTestimonialsData.length - 1 ? 0 : prev + 1,
-    );
-  };
-
-  const testimonial = coursesFeedBackTestimonialsData[activeTestimonial];
-
   return (
     <section className="relative bg-gradient-to-br from-gray-50 to-blue-50 py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
       {/* Background Elements */}
@@ -42,17 +23,17 @@ const CoursesFeedBack = () => {
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-gradient-to-r from-blue-50 to-purple-50 text-blue-700 rounded-full text-sm font-semibold mb-4">
             <Sparkles className="w-4 h-4" />
-            LEARNER TESTIMONIALS
+            LEARNER FEEDBACK
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Voices of{" "}
+            Learning{" "}
             <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Success
+              Experiences
             </span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Hear from our community of learners who have transformed their
-            careers through our comprehensive courses and expert guidance.
+            Discover courses and share feedback based on your learning
+            experience.
           </p>
         </div>
 
@@ -87,18 +68,17 @@ const CoursesFeedBack = () => {
             <div>
               <div className="inline-flex items-center gap-2 text-blue-700 font-semibold mb-2">
                 <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
-                TRUSTED BY INDUSTRY LEADERS
+                VERIFIED COURSE INFORMATION
               </div>
               <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                What{" "}
+                Built for{" "}
                 <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                  Professionals Say
+                  Practical Learning
                 </span>
               </h3>
               <p className="text-gray-600 text-lg">
-                Our courses have empowered thousands of professionals to achieve
-                their career goals through practical, industry-relevant
-                education.
+                Course pages present descriptions, curriculum, ratings, and
+                progress information from the platform database.
               </p>
             </div>
 
@@ -114,7 +94,7 @@ const CoursesFeedBack = () => {
                   </span>
                 </div>
                 <p className="text-xs text-gray-500">
-                  Consistently high ratings across all courses
+                  Course details and learner ratings are shown where available
                 </p>
               </div>
               <div className="bg-white/80 backdrop-blur-sm rounded-xl p-4 border border-gray-100 shadow-sm">
@@ -127,99 +107,22 @@ const CoursesFeedBack = () => {
                   </span>
                 </div>
                 <p className="text-xs text-gray-500">
-                  Proven results in professional advancement
+                  Progress reflects completed lessons and enrolled course activity
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Right Column - Testimonial Card */}
-          <div className="relative">
-            <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-2xl border border-gray-100">
-              {/* Quote Icon */}
-              <div className="absolute top-6 right-6">
-                <div className="w-12 h-12 bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl flex items-center justify-center">
-                  <Quote className="w-6 h-6 text-blue-600" />
-                </div>
-              </div>
-
-              {/* Content */}
-              <div className="mb-8">
-                <p className="text-xl md:text-2xl text-gray-800 leading-relaxed italic mb-6">
-                  "{testimonial.content}"
-                </p>
-
-                {/* Rating Stars */}
-                <div className="flex items-center gap-1 mb-8">
-                  {[...Array(5)].map((_, i) => (
-                    <div key={i} className="w-5 h-5">
-                      {i < testimonial.rating ? (
-                        <div className="text-yellow-400">★</div>
-                      ) : (
-                        <div className="text-gray-300">★</div>
-                      )}
-                    </div>
-                  ))}
-                  <span className="ml-2 text-sm font-semibold text-gray-700">
-                    {testimonial.rating}.0 Rating
-                  </span>
-                </div>
-              </div>
-
-              {/* Author Info */}
-              <div className="flex items-center gap-4">
-                <div
-                  className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${testimonial.gradient} flex items-center justify-center shadow-lg`}
-                >
-                  <span className="text-white text-xl font-bold">
-                    {testimonial.initials}
-                  </span>
-                </div>
-                <div>
-                  <h4 className="text-xl font-bold text-gray-900">
-                    {testimonial.author}
-                  </h4>
-                  <p className="text-gray-600">{testimonial.role}</p>
-                  <p className="text-sm text-gray-500">{testimonial.company}</p>
-                </div>
-              </div>
-
-              {/* Navigation Controls */}
-              <div className="absolute -bottom-6 right-6 flex items-center gap-4">
-                <button
-                  onClick={handlePrev}
-                  className="w-12 h-12 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center hover:shadow-xl hover:border-gray-300 transition-all"
-                >
-                  <ChevronLeft className="w-6 h-6 text-gray-700" />
-                </button>
-                <button
-                  onClick={handleNext}
-                  className="w-12 h-12 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center hover:shadow-xl hover:border-gray-300 transition-all"
-                >
-                  <ChevronRight className="w-6 h-6 text-gray-700" />
-                </button>
-              </div>
-            </div>
-
-            {/* Testimonial Dots */}
-            <div className="flex justify-center gap-2 mt-12">
-              {coursesFeedBackTestimonialsData.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setActiveTestimonial(index)}
-                  className={`w-3 h-3 rounded-full transition-all ${
-                    index === activeTestimonial
-                      ? "bg-gradient-to-r from-blue-600 to-purple-600 w-6"
-                      : "bg-gray-300 hover:bg-gray-400"
-                  }`}
-                  aria-label={`Go to testimonial ${index + 1}`}
-                />
-              ))}
-            </div>
-
-            {/* Decorative Elements */}
-            <div className="absolute -top-4 -left-4 w-8 h-8 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-lg transform rotate-45"></div>
-            <div className="absolute -bottom-4 -right-4 w-8 h-8 bg-gradient-to-br from-purple-500 to-pink-400 rounded-lg transform rotate-45"></div>
+          {/* Right Column - Database-backed Feedback State */}
+          <div className="rounded-3xl border border-blue-100 bg-white/90 p-8 text-center shadow-xl md:p-12">
+            <Quote className="mx-auto h-10 w-10 text-blue-600" />
+            <h3 className="mt-5 text-2xl font-bold text-gray-900">
+              Learner feedback appears with verified course data
+            </h3>
+            <p className="mx-auto mt-3 max-w-md text-gray-600">
+              Public pages do not display invented testimonials or platform-wide
+              metrics.
+            </p>
           </div>
         </div>
 
@@ -228,7 +131,10 @@ const CoursesFeedBack = () => {
           <h3 className="text-2xl font-bold text-gray-900 mb-6">
             Ready to Share Your Success Story?
           </h3>
-          <button className="group relative bg-gradient-to-r from-gray-900 to-gray-800 text-white font-semibold py-4 px-10 rounded-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+          <a
+            href="/courses/courses-list"
+            className="group relative inline-flex bg-gradient-to-r from-gray-900 to-gray-800 text-white font-semibold py-4 px-10 rounded-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1"
+          >
             <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl"></div>
             <span className="relative flex items-center gap-3">
               Join Our Learning Community
@@ -246,7 +152,7 @@ const CoursesFeedBack = () => {
                 />
               </svg>
             </span>
-          </button>
+          </a>
         </div>
       </div>
     </section>

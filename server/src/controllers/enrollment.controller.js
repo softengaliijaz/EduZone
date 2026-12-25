@@ -98,13 +98,51 @@ export const getEnrolledCoursesByUserId = catchAsyncHandler(
     try {
       const { userId } = req.params;
       const requesterId = req.user?._id?.toString();
-      const isPrivileged = ["admin", "instructor"].includes(req.user?.user_type);
+      const requesterRole = req.user?.user_type;
 
       if (!mongoose.Types.ObjectId.isValid(userId)) {
         return res.status(400).json({ error: "Invalid user ID" });
       }
 
-      if (!isPrivileged && requesterId !== userId) {
+      if (requesterRole !== "admin" && requesterId !== userId) {
+        if (requesterRole !== "instructor") {
+          return res.status(403).json({ error: "Forbidden access" });
+        }
+        const ownedCourses = await Course.find(
+          { courseCreatedBy: req.user._id },
+          "_id",
+        );
+        const ownedCourseIds = ownedCourses.map((course) => course._id);
+        const authorizedEnrollment = await EnrollmentCourse.exists({
+          userId,
+          courseId: { $in: ownedCourseIds },
+        });
+        if (!authorizedEnrollment) {
+          return res.status(403).json({ error: "Forbidden access" });
+        }
+      }
+
+      if (requesterRole === "instructor" && requesterId !== userId) {
+        // Instructor access is limited to enrollments in courses they own.
+        const ownedCourses = await Course.find(
+          { courseCreatedBy: req.user._id },
+          "_id",
+        );
+        const ownedCourseIds = ownedCourses.map((course) => course._id);
+        const enrollments = await EnrollmentCourse.find({
+          userId,
+          courseId: { $in: ownedCourseIds },
+        })
+          .populate("courseId", "title description duration level image")
+          .populate("userId", "name email");
+
+        return res.status(200).json({
+          message: "Student's enrollments for your courses fetched successfully",
+          data: enrollments,
+        });
+      }
+
+      if (requesterRole !== "admin" && requesterId !== userId) {
         return res.status(403).json({ error: "Forbidden access" });
       }
 
@@ -136,8 +174,16 @@ export const getEnrolledCoursesByStudentName = catchAsyncHandler(
   async (req, res) => {
     try {
       const { name } = req.params;
+      let query = {};
+      if (req.user?.user_type === "instructor") {
+        const ownedCourses = await Course.find(
+          { courseCreatedBy: req.user._id },
+          "_id",
+        );
+        query = { courseId: { $in: ownedCourses.map((course) => course._id) } };
+      }
 
-      const enrollments = await EnrollmentCourse.find()
+      const enrollments = await EnrollmentCourse.find(query)
         .populate({
           path: "userId",
           match: { name: { $regex: name, $options: "i" } },
@@ -168,7 +214,16 @@ export const getEnrolledCoursesByStudentName = catchAsyncHandler(
 
 export const getAllEnrolledStudents = catchAsyncHandler(async (req, res) => {
   try {
-    const enrollments = await EnrollmentCourse.find()
+    let query = {};
+    if (req.user?.user_type === "instructor") {
+      const ownedCourses = await Course.find(
+        { courseCreatedBy: req.user._id },
+        "_id",
+      );
+      query = { courseId: { $in: ownedCourses.map((course) => course._id) } };
+    }
+
+    const enrollments = await EnrollmentCourse.find(query)
       .populate("userId", "name email")
       .populate("courseId", "title description");
 

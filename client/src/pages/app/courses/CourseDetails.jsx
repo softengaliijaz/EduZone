@@ -474,8 +474,8 @@ const CourseDetail = ({ workspace = false, managementView = false }) => {
                     "Master fundamental concepts and principles",
                     "Build real-world projects and applications",
                     "Get expert feedback and guidance",
-                    "Earn a recognized certificate",
-                    "Join an active community of learners",
+                    "Track lesson completion",
+                    "Continue learning from your dashboard",
                   ].map((item, index) => (
                     <div key={index} className="flex items-center gap-3">
                       <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />

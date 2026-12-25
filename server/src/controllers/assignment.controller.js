@@ -13,14 +13,6 @@ export const createAssignment = catchAsyncHandler(async (req, res) => {
       });
     }
 
-    console.log("Creating assignment:", {
-      title,
-      description,
-      dueDate,
-      courseId,
-      lessonId,
-    });
-
     if (!title) {
       return res.status(400).json({
         message: "Title is required and must be at least 3 characters.",

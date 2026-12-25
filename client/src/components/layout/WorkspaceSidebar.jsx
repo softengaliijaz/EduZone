@@ -1,13 +1,11 @@
 import React from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
-  Award,
   BookOpen,
   Compass,
   FileText,
   GraduationCap,
   Home,
-  MessageCircle,
   Newspaper,
   UserRoundSearch,
   CircleUserRound,
@@ -69,8 +67,6 @@ const roleNavigation = {
       items: [
         ["/user/learning-room", "My learning", GraduationCap],
         ["/user/explore-courses", "Explore courses", Compass],
-        ["/user/certificates", "Certificates", Award],
-        ["/user/community", "Community", MessageCircle],
         ["/user/wishlist", "Wishlist", Heart],
         ["/user/orders", "Orders", ReceiptText],
       ],

@@ -74,6 +74,7 @@ router.get("/enrollments/:userId", checkAuth, getEnrolledCoursesByUserId);
 router.get(
   "/user/enrollments/search/:name",
   checkAuth,
+  authorizeRoles("admin", "instructor"),
   getEnrolledCoursesByStudentName,
 );
 
@@ -95,7 +96,6 @@ router.put("/enrollments/:id", checkAuth, updateCourseEnrollment);
 router.delete(
   "/user/enrollments/:id",
   checkAuth,
-  authorizeRoles("admin", "instructor"),
   unEnrollFromCourse,
 );
 

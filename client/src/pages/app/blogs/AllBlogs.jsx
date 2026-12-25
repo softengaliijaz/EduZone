@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { getUploadUrl } from "../../../utils/constants";
 import ImageWithFallback from "../../../components/common/ImageWithFallback";
 import { useDispatch, useSelector } from "react-redux";
@@ -77,14 +78,27 @@ const ReadAllBlogs = () => {
 
   const handleBookmark = (e, blog) => {
     e.stopPropagation();
-    console.log("Bookmarking:", blog.title);
-    // Implement bookmark logic
+    const key = "eduzone-bookmarked-blogs";
+    const existing = JSON.parse(localStorage.getItem(key) || "[]");
+    const alreadySaved = existing.includes(blog._id);
+    const next = alreadySaved
+      ? existing.filter((id) => id !== blog._id)
+      : [...existing, blog._id];
+    localStorage.setItem(key, JSON.stringify(next));
+    toast.success(alreadySaved ? "Removed from saved articles." : "Article saved.");
   };
 
   const handleShare = (e, blog) => {
     e.stopPropagation();
-    console.log("Sharing:", blog.title);
-    // Implement share logic
+    const url = `${window.location.origin}/view-blog-details/${blog._id}`;
+    if (navigator.share) {
+      navigator.share({ title: blog.title, url }).catch(() => {});
+      return;
+    }
+    navigator.clipboard?.writeText(url).then(
+      () => toast.success("Article link copied."),
+      () => toast.error("Could not copy the article link."),
+    );
   };
 
   if (loading) {
@@ -183,12 +197,12 @@ const ReadAllBlogs = () => {
                 <div className="text-white/80">Categories</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold mb-2">42K+</div>
-                <div className="text-white/80">Monthly Readers</div>
+                <div className="text-3xl font-bold mb-2">Live</div>
+                <div className="text-white/80">Article Catalog</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold mb-2">98%</div>
-                <div className="text-white/80">Satisfaction</div>
+                <div className="text-3xl font-bold mb-2">Search</div>
+                <div className="text-white/80">By Topic</div>
               </div>
             </div>
           </div>

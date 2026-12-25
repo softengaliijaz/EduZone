@@ -221,13 +221,13 @@ const EduZoneBenefits = () => {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div className="text-center">
                   <div className="home-stat-value text-4xl font-bold mb-2">
-                    100%
+                    Tracked
                   </div>
                   <p className="text-gray-700 font-medium">
-                    Student Satisfaction
+                    Learning Progress
                   </p>
                   <p className="text-gray-500 text-sm">
-                    Based on recent surveys
+                    Persisted lesson completion
                   </p>
                 </div>
                 <div className="text-center">
@@ -263,7 +263,7 @@ const EduZoneBenefits = () => {
                   ))}
                 </div>
                 <span className="text-gray-700 font-medium">
-                  Join 21,000+ successful learners
+                  Explore role-based learning workspaces
                 </span>
               </div>
               <p className="text-gray-600 max-w-2xl mx-auto italic">

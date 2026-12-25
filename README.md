@@ -113,3 +113,24 @@ Local development defaults to `http://localhost:5000`. `VITE_BASE_URL` is option
 - Set the Render `CLIENT_URL` to the final Vercel production domain so credentialed requests and authentication cookies are accepted.
 
 Before launch, verify both providers' environment values, the MongoDB Atlas network allowlist, the Render persistent upload disk/object storage, and an authenticated production smoke test. A local build cannot verify those hosted settings.
+
+## Testing
+
+```bash
+cd client
+npm run lint
+npm run build
+
+cd ../server
+npm test
+```
+
+GitHub Actions runs the same frontend lint/build and backend test checks for pushes and pull requests.
+
+## Audit documentation
+
+- [Audit report](./docs/AUDIT_REPORT.md)
+- [Test report](./docs/TEST_REPORT.md)
+- [API documentation](./docs/API_DOCUMENTATION.md)
+- [Deployment guide](./docs/DEPLOYMENT_GUIDE.md)
+- [Recruiter readiness](./docs/RECRUITER_READINESS.md)

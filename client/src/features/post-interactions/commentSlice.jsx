@@ -9,7 +9,6 @@ export const createComment = createAsyncThunk(
       const res = await axiosInstance.post(`/api/comments/${courseId}`, {
         text,
       });
-      console.log("Comment created successfully:", res.data);
       return res.data;
     } catch (err) {
       console.error(
@@ -27,7 +26,6 @@ export const getComments = createAsyncThunk(
   async (courseId, { rejectWithValue }) => {
     try {
       const res = await axiosInstance.get(`/api/comments/${courseId}`);
-      console.log("Comments fetched:", res.data);
       return res.data.comments;
     } catch (err) {
       console.error(
@@ -45,7 +43,6 @@ export const getAllComments = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       const res = await axiosInstance.get("/api/comments/all");
-      console.log("All comments fetched:", res.data);
       return res.data.comments;
     } catch (err) {
       console.error(

@@ -50,8 +50,6 @@ const BlogsDetails = lazy(() => import("../pages/app/blogs/BlogsDetails"));
 const AdminProfileSettings = lazy(() => import("../components/settings/AdminProfileSettings"));
 const InstructorProfileSettings = lazy(() => import("../components/settings/InstructorProfileSettings"));
 const StudentProfileSettings = lazy(() => import("../components/settings/StudentProfileSettings"));
-const CertificateView = lazy(() => import("../components/common/Certificate"));
-const CommunityView = lazy(() => import("../components/common/Community"));
 const Cart = lazy(() => import("../pages/app/marketplace/Cart"));
 const Wishlist = lazy(() => import("../pages/app/marketplace/Wishlist"));
 const Orders = lazy(() => import("../pages/app/marketplace/Orders"));
@@ -285,8 +283,14 @@ const MainLayout = () => {
               element={<ContinueLearning />}
             />
             <Route path="/user/settings" element={<StudentProfileSettings />} />
-            <Route path="/user/certificates" element={<CertificateView />} />
-            <Route path="/user/community" element={<CommunityView />} />
+            <Route
+              path="/user/certificates"
+              element={<Navigate to="/user/learning-room" replace />}
+            />
+            <Route
+              path="/user/community"
+              element={<Navigate to="/network/feed" replace />}
+            />
               <Route path="/user/wishlist" element={<Wishlist />} />
               <Route path="/user/orders" element={<Orders />} />
           </Route>

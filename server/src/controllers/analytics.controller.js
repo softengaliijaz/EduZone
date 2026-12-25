@@ -14,7 +14,7 @@ const monthLabel = (date) =>
     year: "numeric",
   });
 
-const buildEmptyMonths = (count = 6) => {
+export const buildEmptyMonths = (count = 6) => {
   const now = new Date();
   return Array.from({ length: count }).map((_, index) => {
     const current = new Date(
@@ -30,7 +30,7 @@ const buildEmptyMonths = (count = 6) => {
   });
 };
 
-const mapMonthlyCounts = (
+export const mapMonthlyCounts = (
   items = [],
   dateSelector = (item) => item.createdAt,
 ) => {

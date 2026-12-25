@@ -15,13 +15,13 @@ router.get("/admin", checkAuth, authorizeRoles("admin"), getAdminAnalytics);
 router.get(
   "/instructor",
   checkAuth,
-  authorizeRoles("instructor", "admin"),
+  authorizeRoles("instructor"),
   getInstructorAnalytics,
 );
 router.get(
   "/student",
   checkAuth,
-  authorizeRoles("student", "admin", "instructor"),
+  authorizeRoles("student"),
   getStudentAnalytics,
 );
 

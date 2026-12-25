@@ -127,8 +127,8 @@ const ContactUs = () => {
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-gray-600">Satisfaction Rate</span>
-                    <span className="font-semibold text-green-600">98%</span>
+                    <span className="text-gray-600">Support Status</span>
+                    <span className="font-semibold text-green-600">Available</span>
                   </div>
                 </div>
               </div>

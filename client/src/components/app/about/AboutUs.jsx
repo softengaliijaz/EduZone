@@ -186,10 +186,13 @@ const AboutUs = () => {
             Ready to Begin Your Journey?
           </h3>
           <p className="text-gray-600 text-lg mb-8 max-w-2xl mx-auto">
-            Join thousands of successful learners who have transformed their
-            careers with EduZone. Your future starts here.
+            Create an account to explore courses, learning progress, and
+            EduZone's role-based learning experience.
           </p>
-          <button className="group relative bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold py-4 px-10 rounded-xl hover:shadow-2xl hover:shadow-blue-500/30 transition-all duration-300 transform hover:-translate-y-1">
+          <a
+            href="/signup"
+            className="group relative inline-flex bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold py-4 px-10 rounded-xl hover:shadow-2xl hover:shadow-blue-500/30 transition-all duration-300 transform hover:-translate-y-1"
+          >
             <div className="absolute inset-0 bg-white/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             <span className="relative flex items-center gap-3">
               Start Learning Free Today
@@ -207,7 +210,7 @@ const AboutUs = () => {
                 />
               </svg>
             </span>
-          </button>
+          </a>
         </div>
 
         {/* Mission Statement */}

@@ -17,17 +17,17 @@ const StatisticPartners = () => {
         {/* Header */}
         <div className="text-center mb-16">
           <span className="inline-block px-4 py-1.5 bg-white/80 backdrop-blur-sm text-blue-700 rounded-full text-sm font-semibold mb-4 shadow-sm">
-            IMPACT & PARTNERSHIPS
+            PLATFORM WORKSPACE
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Growing Together,{" "}
+            Built to{" "}
             <span className="home-gradient-text">
-              Achieving More
+              Work Across Roles
             </span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Our journey is powered by remarkable numbers and strengthened by
-            trusted partnerships that drive innovation in education.
+            EduZone combines learning, teaching, and administration in one
+            role-aware application.
           </p>
         </div>
 
@@ -65,14 +65,14 @@ const StatisticPartners = () => {
         <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-12 shadow-xl border border-gray-100">
           <div className="text-center mb-12">
             <h3 className="text-3xl font-bold text-gray-900 mb-4">
-              Trusted by{" "}
+              Purpose-built{" "}
               <span className="home-gradient-text">
-                Industry Leaders
+                Workspaces
               </span>
             </h3>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              We collaborate with visionary organizations that share our
-              commitment to transforming education through technology.
+              Each workspace focuses on the tasks and information available to
+              that user role.
             </p>
           </div>
 
@@ -104,7 +104,7 @@ const StatisticPartners = () => {
                     {partner.name}
                   </h4>
                   <p className="text-gray-500 text-sm mb-4">
-                    {partner.category}
+                    {partner.description}
                   </p>
 
                   {/* Partnership Indicator */}

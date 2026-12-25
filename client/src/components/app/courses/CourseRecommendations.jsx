@@ -112,15 +112,15 @@ const CourseRecommendations = () => {
                 </div>
                 <div className="text-center">
                   <div className="text-4xl font-bold text-green-600 mb-2">
-                    4.8
+                    Ratings
                   </div>
                   <p className="text-gray-700 font-medium">Avg. Rating</p>
                 </div>
                 <div className="text-center">
                   <div className="text-4xl font-bold text-orange-600 mb-2">
-                    100%
+                    Live
                   </div>
-                  <p className="text-gray-700 font-medium">Satisfaction</p>
+                  <p className="text-gray-700 font-medium">Course Availability</p>
                 </div>
               </div>
             </div>
@@ -142,8 +142,7 @@ const CourseRecommendations = () => {
             {/* Success Stories */}
             <div className="mt-20 text-center">
               <h3 className="text-2xl font-bold text-gray-900 mb-6">
-                Join <span className="text-blue-600">21,000+</span> Successful
-                Learners
+                Explore courses and start your <span className="text-blue-600">learning journey</span>
               </h3>
               <div className="flex flex-wrap justify-center gap-4">
                 {[...Array(6)].map((_, i) => (

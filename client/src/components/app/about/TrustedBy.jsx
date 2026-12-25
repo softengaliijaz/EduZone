@@ -7,17 +7,17 @@ const TrustedBySection = () => {
       {/* Header Section */}
       <div className="text-center max-w-3xl mb-16">
         <span className="inline-block px-4 py-1.5 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mb-4">
-          TRUSTED PARTNERSHIPS
+          ROLE-BASED WORKSPACES
         </span>
         <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-          Trusted by{" "}
+          Designed for{" "}
           <span className="home-gradient-text">
-            Visionary Organizations
+            Every Learner
           </span>
         </h1>
         <p className="text-xl text-gray-600 leading-relaxed">
-          We collaborate with leading institutions, foundations, and technology
-          pioneers across the Middle East to shape the future of learning.
+          EduZone provides focused tools for students, instructors, and
+          administrators in one learning platform.
         </p>
       </div>
 
@@ -52,7 +52,7 @@ const TrustedBySection = () => {
               {/* Partnership Indicator */}
               <div className="flex items-center justify-between pt-4 border-t border-gray-100">
                 <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-full">
-                  Strategic Partner
+                  Platform Workspace
                 </span>
                 <div className="flex space-x-2">
                   {[...Array(3)].map((_, i) => (
@@ -75,29 +75,29 @@ const TrustedBySection = () => {
       <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl w-full">
         <div className="text-center p-8 bg-white rounded-2xl shadow-lg">
           <div className="home-gradient-text text-5xl font-bold mb-4">
-            50+
+            Student
           </div>
-          <p className="text-gray-600 font-medium">Active Partnerships</p>
+          <p className="text-gray-600 font-medium">          Course discovery and learning</p>
         </div>
         <div className="text-center p-8 bg-white rounded-2xl shadow-lg">
           <div className="home-gradient-text text-5xl font-bold mb-4">
-            15+
+            Instructor
           </div>
-          <p className="text-gray-600 font-medium">Countries Reached</p>
+          <p className="text-gray-600 font-medium">          Course and learner management</p>
         </div>
         <div className="text-center p-8 bg-white rounded-2xl shadow-lg">
           <div className="home-gradient-text text-5xl font-bold mb-4">
-            100K+
+            Admin
           </div>
-          <p className="text-gray-600 font-medium">Learners Impacted</p>
+          <p className="text-gray-600 font-medium">          Users and platform oversight</p>
         </div>
       </div>
 
       {/* Footer Note */}
       <div className="mt-16 text-center max-w-2xl">
         <p className="text-gray-500 text-sm italic">
-          "Together with our partners, we're building bridges to knowledge and
-          creating opportunities for generations to come."
+          "A single MERN-based platform for learning, teaching, and
+          administration."
         </p>
       </div>
     </div>

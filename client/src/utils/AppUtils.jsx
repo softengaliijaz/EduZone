@@ -23,55 +23,13 @@ import {
  * Shared partner records for both homepage partnership showcases.
  */
 export const partnersData = [
-  { name: "Al Jazeera", description: "Global media network" },
-  {
-    name: "Qatar Foundation",
-    description: "Education and community development",
-  },
-  { name: "Dubai Future", description: "Innovation and future technologies" },
-  { name: "Misk Foundation", description: "Youth empowerment and education" },
-  { name: "STC", description: "Telecommunications leader" },
-  { name: "Saudi Aramco", description: "Energy and technology" },
-  { name: "Emirates Group", description: "Aviation and travel" },
-  { name: "NEOM", description: "Future city development" },
-  { name: "Mubadala", description: "Investment and innovation" },
-  { name: "KAUST", description: "Scientific research" },
-  {
-    name: "Lorem Innovations",
-    category: "Technology Solutions",
-    color: "from-blue-500 to-cyan-400", // Tailwind gradient classes
-  },
-  {
-    name: "Ditlance",
-    category: "Digital Transformation",
-    color: "from-purple-500 to-pink-400",
-  },
-  {
-    name: "Owthest",
-    category: "E-Learning Platform",
-    color: "from-green-500 to-emerald-400",
-  },
-  {
-    name: "Neovasi",
-    category: "AI & Analytics",
-    color: "from-orange-500 to-yellow-400",
-  },
-  {
-    name: "Onago",
-    category: "Cloud Infrastructure",
-    color: "from-red-500 to-rose-400",
-  },
-  {
-    name: "TechSphere",
-    category: "EdTech Solutions",
-    color: "from-indigo-500 to-blue-400",
-  },
+  { name: "Students", description: "Discover courses, track progress, and continue learning", color: "from-blue-500 to-cyan-400" },
+  { name: "Instructors", description: "Create courses and monitor learning activity", color: "from-purple-500 to-pink-400" },
+  { name: "Administrators", description: "Manage users, content, and platform analytics", color: "from-green-500 to-emerald-400" },
 ];
 
-export const organizations = partnersData.filter((partner) => !partner.category);
-export const statisticPartnersData = partnersData.filter(
-  (partner) => partner.category,
-);
+export const organizations = partnersData;
+export const statisticPartnersData = partnersData;
 
 // ============================================
 // SECTION 2: PLATFORM STATISTICS
@@ -83,28 +41,28 @@ export const statisticPartnersData = partnersData.filter(
  */
 export const statisticsScreenData = [
   {
-    value: "21,000+",
-    label: "Registered Students",
-    description: "Active learners across our platform",
-    icon: "👨‍🎓",
-  },
-  {
-    value: "100+",
-    label: "Expert Instructors",
-    description: "Industry professionals & educators",
-    icon: "👩‍🏫",
-  },
-  {
-    value: "150+",
-    label: "Free Courses",
-    description: "Comprehensive learning materials",
+    value: "Student",
+    label: "Learning Workspace",
+    description: "Course discovery and progress tracking",
     icon: "📚",
   },
   {
-    value: "98%",
-    label: "Satisfaction Rate",
-    description: "Positive learner feedback",
-    icon: "⭐",
+    value: "Instructor",
+    label: "Teaching Workspace",
+    description: "Course management and learner analytics",
+    icon: "👩‍🏫",
+  },
+  {
+    value: "Admin",
+    label: "Management Workspace",
+    description: "Users, content, and platform oversight",
+    icon: "🛡️",
+  },
+  {
+    value: "MERN",
+    label: "Full-Stack Platform",
+    description: "React, Redux, Node.js, Express, and MongoDB",
+    icon: "⚙️",
   },
 ];
 
@@ -157,10 +115,10 @@ export const aboutUsScreenFeaturesData = [
  * Statistics for about us section with colored text
  */
 export const aboutUsScreenStatsData = [
-  { value: "21K+", label: "Active Learners", color: "text-blue-600" },
-  { value: "150+", label: "Courses", color: "text-purple-600" },
-  { value: "98%", label: "Success Rate", color: "text-green-600" },
-  { value: "24/7", label: "Support", color: "text-orange-600" },
+  { value: "3", label: "User Roles", color: "text-blue-600" },
+  { value: "MERN", label: "Technology Stack", color: "text-purple-600" },
+  { value: "JWT", label: "Secure Sessions", color: "text-green-600" },
+  { value: "Live", label: "Database Workflows", color: "text-orange-600" },
 ];
 
 // ============================================
@@ -171,78 +129,33 @@ export const aboutUsScreenStatsData = [
  * Customer testimonials/reviews for courses
  * Includes author details, ratings, and gradient backgrounds
  */
-export const coursesFeedBackTestimonialsData = [
-  {
-    id: 1,
-    content:
-      "The learning material is exceptionally clear and well-structured. The instructors demonstrate deep expertise and provide timely, valuable feedback. This course has transformed my approach to development.",
-    author: "Sarah Johnson",
-    role: "Senior Software Engineer",
-    company: "TechVision Inc.",
-    rating: 5,
-    gradient: "from-blue-500 to-cyan-400",
-    initials: "SJ",
-  },
-  {
-    id: 2,
-    content:
-      "An outstanding platform that bridges theory with practical application. The hands-on projects are industry-relevant and the community support is exceptional. Highly recommended for career advancement.",
-    author: "Michael Chen",
-    role: "Product Manager",
-    company: "Innovate Labs",
-    rating: 5,
-    gradient: "from-purple-500 to-pink-400",
-    initials: "MC",
-  },
-  {
-    id: 3,
-    content:
-      "The course exceeded my expectations in every aspect. The curriculum is comprehensive, the delivery is engaging, and the skills I've gained have already impacted my professional trajectory significantly.",
-    author: "Elena Rodriguez",
-    role: "Data Scientist",
-    company: "Analytics Pro",
-    rating: 4,
-    gradient: "from-green-500 to-emerald-400",
-    initials: "ER",
-  },
-  {
-    id: 4,
-    content:
-      "A transformative learning experience. The balance between theoretical concepts and practical implementation is perfect. The certification has added substantial value to my professional profile.",
-    author: "David Kim",
-    role: "Cloud Architect",
-    company: "Digital Solutions",
-    rating: 5,
-    gradient: "from-orange-500 to-yellow-400",
-    initials: "DK",
-  },
-];
+export const coursesFeedBackTestimonialsData = [];
 
 /**
  * Feedback statistics with icons and colors
  */
 export const coursesFeedBackStatsData = [
   {
-    value: "10K+",
-    label: "Student Reviews",
+    value: "Course",
+    label: "Discovery",
     icon: <Users className="w-5 h-5" />,
     color: "text-blue-600",
   },
   {
-    value: "4.9/5",
-    label: "Average Rating",
+    value: "Lesson",
+    label: "Progress",
     icon: <Star className="w-5 h-5" />,
     color: "text-purple-600",
   },
   {
-    value: "98%",
-    label: "Satisfaction Rate",
+    value: "Rating",
+    label: "Learner Feedback",
     icon: <TrendingUp className="w-5 h-5" />,
     color: "text-green-600",
   },
   {
-    value: "21K+",
-    label: "Learners Impacted",
+    value: "Role",
+    label: "Based Access",
     icon: <Award className="w-5 h-5" />,
     color: "text-orange-600",
   },
