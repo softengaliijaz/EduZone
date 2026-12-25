@@ -1,26 +1,21 @@
-import bcrypt from "bcryptjs";
 import { signAccessToken } from "./token.js";
+import {
+  hashPassword,
+  verifyPassword,
+  identifyPasswordFormat,
+  needsPasswordRehash,
+} from "../services/password.service.js";
 
 export const hashAuthPassword = async (password) => {
-  try {
-    const mySalt = await bcrypt.genSalt(10);
-    const securePassword = await bcrypt.hash(password, mySalt);
-    return securePassword;
-  } catch (error) {
-    console.error("Error while hashing the password:", error);
-    throw new Error("The process of hashing password is failed!");
-  }
+  return hashPassword(password);
 };
 
 export const compareAndSecurePassword = async (password, hashedPassword) => {
-  try {
-    const isValidPassword = await bcrypt.compare(password, hashedPassword);
-    return isValidPassword;
-  } catch (error) {
-    console.error("Error while comparing passwords:", error);
-    throw new Error("The process of comparing passwords failed!");
-  }
+  return verifyPassword(password, hashedPassword);
 };
+
+export const getPasswordHashFormat = identifyPasswordFormat;
+export const passwordNeedsRehash = needsPasswordRehash;
 
 export const generateToken = (user) => {
   return signAccessToken(user);
@@ -34,7 +29,11 @@ export const formatUserResponse = (user) => {
     user_type: user.user_type,
     profile_picture_url: user.profile_picture_url,
     bio: user.bio,
-    registration_date: user.registration_date,
+    email_verified_at: user.email_verified_at || null,
+    password_changed_at: user.password_changed_at || null,
+    last_login_at: user.last_login_at || null,
+    account_status: user.account_status || "active",
+    mfa_enabled: Boolean(user.mfa_enabled),
     createdAt: user.createdAt,
     updatedAt: user.updatedAt,
   };

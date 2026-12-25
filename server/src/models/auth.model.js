@@ -30,6 +30,32 @@ const userSchema = new mongoose.Schema(
       default: null,
       select: false,
     },
+    email_verified_at: {
+      type: Date,
+      default: null,
+    },
+    password_changed_at: {
+      type: Date,
+      default: null,
+    },
+    last_login_at: {
+      type: Date,
+      default: null,
+    },
+    account_status: {
+      type: String,
+      enum: ["pending", "active", "suspended", "disabled"],
+      default: "active",
+    },
+    mfa_enabled: {
+      type: Boolean,
+      default: false,
+    },
+    session_version: {
+      type: Number,
+      default: 1,
+      min: 1,
+    },
 
     user_type: {
       type: String,

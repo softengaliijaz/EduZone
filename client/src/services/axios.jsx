@@ -24,9 +24,17 @@ const onTokenRefreshFailed = (error) => {
 };
 
 axiosInstance.interceptors.request.use((config) => {
-  const token = localStorage.getItem("token");
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+  if (
+    ["post", "put", "patch", "delete"].includes(
+      String(config.method).toLowerCase(),
+    )
+  ) {
+    const csrfCookie = document.cookie
+      .split("; ")
+      .find((item) => item.startsWith("csrf_token="))
+      ?.split("=")[1];
+    if (csrfCookie)
+      config.headers["X-CSRF-Token"] = decodeURIComponent(csrfCookie);
   }
   return config;
 });
@@ -47,7 +55,7 @@ axiosInstance.interceptors.response.use(
       statusCode === 401 &&
       !originalRequest?._retry &&
       !isAuthEndpoint &&
-      (errorCode === "TOKEN_EXPIRED" || localStorage.getItem("token"))
+      errorCode === "TOKEN_EXPIRED"
     ) {
       originalRequest._retry = true;
 
@@ -81,14 +89,12 @@ axiosInstance.interceptors.response.use(
           throw new Error("Refresh response did not include an access token.");
         }
 
-        localStorage.setItem("token", newToken);
         onTokenRefreshed(newToken);
 
         originalRequest.headers.Authorization = `Bearer ${newToken}`;
         return axiosInstance(originalRequest);
       } catch (refreshError) {
         onTokenRefreshFailed(refreshError);
-        localStorage.removeItem("token");
         localStorage.removeItem("user");
         return Promise.reject(refreshError);
       } finally {

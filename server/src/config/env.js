@@ -74,6 +74,15 @@ const env = {
       process.env.NODE_ENV === "production"
     );
   },
+  get authCookieSameSite() {
+    const value = String(process.env.AUTH_COOKIE_SAME_SITE || "").toLowerCase();
+    return ["lax", "strict", "none"].includes(value)
+      ? value
+      : this.authCookieSecure ? "none" : "lax";
+  },
+  get authCookieDomain() {
+    return String(process.env.AUTH_COOKIE_DOMAIN || "").trim() || undefined;
+  },
   get hasDistinctTokenSecrets() {
     return (
       Boolean(this.accessTokenSecret) &&

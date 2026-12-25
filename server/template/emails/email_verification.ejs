@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <body
+    style="
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+    "
+  >
+    <div
+      style="
+        max-width: 600px;
+        margin: 32px auto;
+        padding: 32px;
+        background: #fff;
+        border-radius: 16px;
+      "
+    >
+      <h1 style="color: #0f766e">Verify your EduZone email</h1>
+      <p>Hello <%= name %>,</p>
+      <p>Use the verification token below within 24 hours:</p>
+      <p
+        style="
+          word-break: break-all;
+          padding: 12px;
+          background: #f1f5f9;
+          border-radius: 8px;
+        "
+      >
+        <%= verificationToken %>
+      </p>
+    </div>
+  </body>
+</html>

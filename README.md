@@ -134,3 +134,8 @@ GitHub Actions runs the same frontend lint/build and backend test checks for pus
 - [API documentation](./docs/API_DOCUMENTATION.md)
 - [Deployment guide](./docs/DEPLOYMENT_GUIDE.md)
 - [Recruiter readiness](./docs/RECRUITER_READINESS.md)
+- [Authentication architecture](./docs/AUTHENTICATION.md)
+- [Security configuration](./docs/SECURITY.md)
+- [Authentication migration](./docs/AUTH-MIGRATION.md)
+- [Authentication testing](./docs/AUTH-TESTING.md)
+- [Authentication deployment](./docs/AUTH-DEPLOYMENT.md)
